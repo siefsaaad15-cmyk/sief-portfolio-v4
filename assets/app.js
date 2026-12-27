@@ -1,11 +1,11 @@
 'use strict';
-const WA_NUMBER = '201008195442';
+const WA_NUMBER = (window.SIEF_CONFIG && window.SIEF_CONFIG.whatsapp) || '201008195442';
 
 const I18N = {
   ar: {
     skip:'تخطي للمحتوى', navWork:'أعمالي', navResults:'النتائج', navServices:'خدماتي', navProcess:'طريقة الشغل', navAbout:'عني', navCta:'ابدأ مشروعك',
     heroEyebrow:'SIEF — Digital Creative', heroName:'سيف.', heroLine1:'بصنع تجارب رقمية', heroLine2:'تلفت الانتباه وتحقق نتائج.',
-    heroSub:'بجمع بين الإبداع والتكنولوجيا والتسويق والذكاء الاصطناعي: مونتاج فيديو، نمو سوشيال ميديا، إعلانات AI ومواقع بتخلي الناس تقف وتتفرج.',
+    heroSub:'مونتاج يوقف السكرول، تسويق بيكبّر براندك، إعلانات AI ومواقع بتبيع. شغل حقيقي ونتائج موثقة — شوف بنفسك.',
     heroCta1:'شاهد أعمالي', heroCta2:'ابدأ مشروعك',
     tag1:'مونتاج فيديو', tag2:'تسويق رقمي', tag3:'إعلانات AI', tag4:'مواقع',
     photoCap:'مونتير • مسوّق • صانع محتوى AI', chipA:'ريلز وإعلانات', chipB:'متابع في أقل من ٣ أسابيع',
@@ -13,17 +13,17 @@ const I18N = {
     resCaseTitle:'مصنع أم يوسف للملابس — من صفر إلى ٢٨ ألف متابع',
     resCaseBody:'إدارة كاملة لصفحة فيسبوك: محتوى، بوستات، ريلز، ردود وتفاعل يومي. الصفحة وصلت لـ ٢٨٬٠٠٠ متابع في أقل من ثلاثة أسابيع. دي نتيجة مشروع موثقة، مش وعد بنفس الرقم لكل عميل.',
     resPage:'شوف الصفحة', resStore:'شوف المتجر',
-    workEyebrow:'أعمال مختارة', workTitle:'شغل حقيقي، مش نماذج جاهزة',
+    workEyebrow:'أعمال مختارة', workTitle:'شغل حقيقي، مش نماذج جاهزة', analyticsSlotTitle:'إحصائيات فيسبوك الحقيقية', analyticsSlotBody:'مكان مخصص لصور إحصائيات الصفحة الحقيقية — هتتضاف هنا قريبًا من غير أي أرقام مخترعة.',
     servEyebrow:'خدماتي', servTitle:'إيه اللي أقدر أعمله لبراندك؟',
     procEyebrow:'طريقة الشغل', procTitle:'من الفكرة للنشر في ٥ خطوات',
     aboutEyebrow:'عني', aboutTitle:'إبداع × تكنولوجيا × تسويق',
     aboutBody:'أنا سيف، صانع محتوى رقمي بيشتغل في المونتاج والتسويق وإعلانات الذكاء الاصطناعي وتطوير المواقع. بؤمن إن المحتوى الحلو لوحده مش كفاية: لازم يوصل للناس الصح ويحقق نتيجة. عشان كده كل مشروع عندي بيبدأ من الهدف، مش من الأداة.',
     aboutCv:'حمّل الـ CV',
     conEyebrow:'ابدأ مشروعك', conTitle:'عندك فكرة؟ خلينا ننفذها',
-    conSub:'املأ البيانات وهنفتح واتساب برسالة جاهزة تبعتها لي على طول.',
+    conSub:'دقيقة واحدة: املأ البيانات وواتساب هيفتح برسالة جاهزة. من غير تسجيل ومن غير انتظار.',
     fName:'اسمك', fPhone:'رقم واتساب', fType:'نوع المشروع', fDesc:'تفاصيل المشروع',
     fSubmit:'ابعت على واتساب', fNote:'الزر ده بيفتح واتساب برسالة جاهزة — مفيش بيانات بتتخزن هنا.',
-    stickyWa:'كلمني واتساب', viewProject:'شوف المشروع ←', visitSite:'زيارة الموقع', visitPage:'زيارة الصفحة',
+    stickyWa:'كلمني واتساب', footerFb:'صفحة مصنع أم يوسف (دراسة حالة)', reelEyebrow:'شوريل', reelTitle:'١٨ ثانية من شغلي الحقيقي', reelPlay:'تشغيل الشوريل', reelPlayText:'شغّل الشوريل', mediaError:'الفيديو مش راضي يشتغل دلوقتي، جرب تاني أو شوف المشاريع تحت.', workEmpty:'مفيش مشاريع في التصنيف ده دلوقتي.', caseExecution:'التنفيذ', case1:'صفحة جديدة في سوق ملابس جملة مزدحم، من غير جمهور ولا تفاعل، والمطلوب نمو سريع يجيب تجار حقيقيين.', case2:'عروض واضحة بالأسعار، مسابقة دهب تفاعلية عند ٣٠ ألف متابع، ومحتوى يومي بيخاطب التاجر مباشرة.', case3:'إدارة كاملة: بوستات وريلز يومية، رد على كل تعليق، نشر على تيليجرام، ومتجر إلكتروني مربوط بالصفحة.', case4:'من صفر إلى ٢٨٬٠٠٠ متابع في أقل من ثلاثة أسابيع. دي النتيجة الموثقة الوحيدة هنا — من غير أرقام مبيعات أو أرباح مخترعة.', errName:'اكتب اسمك من فضلك.', errDesc:'اكتب تفاصيل المشروع من فضلك.', pageTitle:'سيف — مونتاج وتسويق وفيديوهات AI ومواقع | SIEF', viewProject:'شوف المشروع ←', visitSite:'زيارة الموقع', visitPage:'زيارة الصفحة',
     caseChallenge:'التحدي', caseRole:'دوري', caseStrategy:'الفكرة والتنفيذ', caseResult:'النتيجة',
     errRequired:'من فضلك املأ كل الخانات.', errPhone:'رقم الواتساب شكله مش مظبوط، راجعه وحاول تاني.',
     types:['مونتاج فيديو','تسويق رقمي','إعلان AI','تطوير موقع','باقة إبداعية كاملة'],
@@ -33,7 +33,7 @@ const I18N = {
   en: {
     skip:'Skip to content', navWork:'Work', navResults:'Results', navServices:'Services', navProcess:'Process', navAbout:'About', navCta:'Start a Project',
     heroEyebrow:'SIEF — Digital Creative', heroName:'SIEF.', heroLine1:'I Create Digital Experiences', heroLine2:'That Move People.',
-    heroSub:'I combine creativity, technology, marketing and artificial intelligence: video editing, social media growth, AI commercials and websites that make people stop and watch.',
+    heroSub:'Scroll-stopping editing, marketing that grows your brand, AI commercials and websites that sell. Real work, documented results — see for yourself.',
     heroCta1:'View My Work', heroCta2:'Start a Project',
     tag1:'Video Editing', tag2:'Digital Marketing', tag3:'AI Commercials', tag4:'Websites',
     photoCap:'Video Editor • Marketer • AI Creator', chipA:'Reels & Ads', chipB:'followers in under 3 weeks',
@@ -41,17 +41,17 @@ const I18N = {
     resCaseTitle:'Om Yousef Clothing Factory — 0 to 28,000 followers',
     resCaseBody:'Full Facebook Page management: content, posts, reels, replies and daily engagement. The page reached 28,000 followers in less than three weeks. A documented project result — not a promise of the same number for every client.',
     resPage:'View the Page', resStore:'View the Store',
-    workEyebrow:'Selected Work', workTitle:'Real Work, Not Templates',
+    workEyebrow:'Selected Work', workTitle:'Real Work, Not Templates', analyticsSlotTitle:'Real Facebook Analytics', analyticsSlotBody:'Reserved for real Page analytics screenshots — coming soon, with no invented numbers.',
     servEyebrow:'Services', servTitle:'What I Can Do for Your Brand',
     procEyebrow:'Process', procTitle:'From Idea to Publish in 5 Steps',
     aboutEyebrow:'About', aboutTitle:'Creativity × Technology × Marketing',
     aboutBody:'I am Sief, a digital creative working across video editing, marketing, AI commercials and website development. Great content alone is not enough — it has to reach the right people and deliver a result. That is why every project starts with the goal, not the tool.',
     aboutCv:'Download CV',
     conEyebrow:'Start a Project', conTitle:'Have an Idea? Let’s Build It',
-    conSub:'Fill in the details and WhatsApp will open with a ready-to-send message.',
+    conSub:'One minute: fill in the details and WhatsApp opens with a ready message. No sign-up, no waiting.',
     fName:'Your name', fPhone:'WhatsApp number', fType:'Project type', fDesc:'Project details',
     fSubmit:'Send via WhatsApp', fNote:'This button opens WhatsApp with a ready message — no data is stored here.',
-    stickyWa:'Chat on WhatsApp', viewProject:'View project →', visitSite:'Visit website', visitPage:'Visit page',
+    stickyWa:'Chat on WhatsApp', footerFb:'Om Yousef Page (case study)', reelEyebrow:'Showreel', reelTitle:'18 Seconds of My Real Work', reelPlay:'Play showreel', reelPlayText:'Play the showreel', mediaError:'The video could not play right now — try again or browse the projects below.', workEmpty:'No projects in this category yet.', caseExecution:'Execution', case1:'A brand-new page in a crowded wholesale clothing market, with no audience or engagement, needing fast growth that brings real traders.', case2:'Clear priced offers, an interactive gold contest at 30,000 followers, and daily content speaking directly to traders.', case3:'Full management: daily posts and reels, a reply to every comment, Telegram publishing, and an online store linked to the page.', case4:'From zero to 28,000 followers in less than three weeks. The only documented result shown here — no invented sales or revenue figures.', errName:'Please enter your name.', errDesc:'Please describe your project.', pageTitle:'SIEF — Video Editing, Marketing, AI Commercials & Websites', viewProject:'View project →', visitSite:'Visit website', visitPage:'Visit page',
     caseChallenge:'The challenge', caseRole:'My role', caseStrategy:'Strategy & production', caseResult:'The result',
     errRequired:'Please fill in all fields.', errPhone:'That WhatsApp number looks invalid — please check it.',
     types:['Video editing','Digital marketing','AI commercial','Website development','Complete creative package'],
@@ -59,76 +59,6 @@ const I18N = {
     marquee:['Video Editing','Digital Marketing','AI Commercials','Web Development','Social Media','Brand Growth']
   }
 };
-
-const PROJECTS = [
-  { id:'midora', cats:['ai','video'], video:'assets/midora.mp4', poster:'assets/midora-poster.jpg',
-    title:{ar:'MIDORA — إعلان AI',en:'MIDORA — AI Commercial'},
-    desc:{ar:'إعلان منتج مولّد بالذكاء الاصطناعي بإيقاع سينمائي سريع.',en:'An AI-generated product commercial with a fast cinematic rhythm.'},
-    challenge:{ar:'تقديم المنتج بشكل فخم يوقف السكرول في أول ثواني.',en:'Present the product in a premium way that stops the scroll in seconds.'},
-    role:{ar:'الفكرة، توليد المشاهد بالـ AI، المونتاج والإخراج النهائي.',en:'Concept, AI scene generation, editing and final direction.'},
-    strategy:{ar:'مشاهد متحركة مولّدة بالذكاء الاصطناعي مع مونتاج سريع وتركيز على المنتج.',en:'AI-generated moving scenes with fast editing focused on the product.'},
-    result:{ar:'فيديو إعلاني جاهز للنشر على السوشيال ميديا.',en:'A publish-ready social media commercial.'} },
-  { id:'kidana', cats:['ai','video'], video:'assets/kidana.mp4', poster:'assets/kidana-poster.jpg',
-    title:{ar:'KIDANA — إعلان AI',en:'KIDANA — AI Commercial'},
-    desc:{ar:'إعلان AI تاني بهوية بصرية مختلفة وإيقاع خاص بيه.',en:'A second AI commercial with its own visual identity and rhythm.'},
-    challenge:{ar:'بناء إحساس براند مميز من غير تصوير تقليدي.',en:'Build a distinct brand feeling without a traditional shoot.'},
-    role:{ar:'الفكرة، توليد المشاهد بالـ AI، المونتاج والإخراج النهائي.',en:'Concept, AI scene generation, editing and final direction.'},
-    strategy:{ar:'هوية لونية ومشاهد متحركة مولّدة بالذكاء الاصطناعي.',en:'A distinct color identity with AI-generated moving scenes.'},
-    result:{ar:'فيديو إعلاني جاهز للنشر على السوشيال ميديا.',en:'A publish-ready social media commercial.'} },
-  { id:'laqta', cats:['video','social'], video:'assets/laqta.mp4', poster:'assets/laqta-poster.jpg',
-    title:{ar:'لقطة — ريل براند أفراح',en:'Laqta — Wedding Brand Reel'},
-    desc:{ar:'ريل أنيميشن لبراند «لقطة»: صور الفرح بتتجمع في ألبوم العروسة عن طريق QR.',en:'Animated reel for the Laqta brand: wedding photos gathered into the bride’s album via QR.'},
-    challenge:{ar:'شرح خدمة جديدة في ثواني وبأسلوب بسيط يوصل للعروسة.',en:'Explain a new service in seconds, simply, to brides.'},
-    role:{ar:'القصة، المونتاج، الكابشنز والإخراج البصري بهوية البراند البنفسجي والليموني.',en:'Story, editing, captions and visual direction in the brand’s purple/lime identity.'},
-    strategy:{ar:'قصة قصيرة: عروسة، ستاند QR، الصور بتتجمع في ألبومها، ودعوة لكتابة «مهتمة».',en:'A short story: bride, QR stand, photos collect in her album, CTA to comment “interested”.'},
-    result:{ar:'ريل جاهز للنشر بهوية بصرية واضحة ودعوة تفاعل مباشرة.',en:'A publish-ready reel with a clear identity and direct engagement CTA.'} },
-  { id:'omyousef-reel', cats:['video','social','marketing'], video:'assets/om-yousef-tracksuit.mp4', poster:'assets/om-yousef-tracksuit-poster.jpg',
-    title:{ar:'مصنع أم يوسف — ريل ترنجات',en:'Om Yousef — Tracksuit Reel'},
-    desc:{ar:'ريل منتج لترنجات شبابي: «ستايلك في لحظة».',en:'Product reel for youth tracksuits: “Your style in a moment”.'},
-    challenge:{ar:'عرض المنتج بشكل يجذب التجار والزبائن في فيديو قصير.',en:'Show the product to traders and customers in a short video.'},
-    role:{ar:'المونتاج والنشر ضمن إدارة صفحة المصنع.',en:'Editing and publishing as part of managing the factory page.'},
-    strategy:{ar:'لقطات منتج سريعة مع رسالة بيع مباشرة وطلب عبر واتساب.',en:'Fast product shots with a direct sales message and WhatsApp ordering.'},
-    result:{ar:'محتوى بيعي ضمن خطة نمو الصفحة اللي وصلت ٢٨ ألف متابع.',en:'Sales content within the page growth plan that reached 28K followers.'} },
-  { id:'omyousef-page', cats:['marketing','social'], video:null, poster:'assets/om-yousef-tracksuit-poster.jpg',
-    link:'https://facebook.com/om.yousef.cloth', linkLabel:'visitPage',
-    title:{ar:'مصنع أم يوسف — نمو صفحة فيسبوك',en:'Om Yousef — Facebook Page Growth'},
-    desc:{ar:'من صفر إلى ٢٨٬٠٠٠ متابع في أقل من ثلاثة أسابيع.',en:'From zero to 28,000 followers in less than three weeks.'},
-    challenge:{ar:'صفحة جديدة في سوق ملابس جملة مزدحم، من غير جمهور ولا تفاعل.',en:'A new page in a crowded wholesale clothing market, with no audience.'},
-    role:{ar:'إدارة كاملة: محتوى، بوستات، ريلز، ردود على التعليقات ومتابعة الأداء.',en:'Full management: content, posts, reels, comment replies and performance tracking.'},
-    strategy:{ar:'عروض واضحة بالأسعار، مسابقة تفاعلية، محتوى يومي ورد سريع على كل تعليق.',en:'Clear priced offers, an engagement contest, daily content and fast replies to every comment.'},
-    result:{ar:'٢٨٬٠٠٠ متابع في أقل من ثلاثة أسابيع (نتيجة موثقة للمشروع).',en:'28,000 followers in less than three weeks (documented project result).'} },
-  { id:'omyousef-store', cats:['web'], video:null, poster:'assets/sief.jpg',
-    link:'https://om-yousef-store.vercel.app', linkLabel:'visitSite',
-    title:{ar:'متجر مصنع أم يوسف الإلكتروني',en:'Om Yousef Online Store'},
-    desc:{ar:'متجر إلكتروني كامل: منتجات، سلة، فاتورة وطلب عبر واتساب.',en:'A complete online store: products, cart, invoice and WhatsApp ordering.'},
-    challenge:{ar:'تحويل متابعين الصفحة لعملاء بيطلبوا أونلاين بسهولة.',en:'Turn page followers into customers who order online easily.'},
-    role:{ar:'تصميم وتطوير الموقع ونشره على رابط واحد للجميع.',en:'Design, development and deployment on one public link.'},
-    strategy:{ar:'تجربة شراء بسيطة بالموبايل مع طلب نهائي عبر واتساب ولوحة إدارة.',en:'A simple mobile shopping experience with WhatsApp checkout and an admin panel.'},
-    result:{ar:'متجر شغال على رابط عام ومفهرس على جوجل.',en:'A live store on a public link, indexed on Google.'} }
-];
-
-const SERVICES = [
-  { icon:'🎬', title:{ar:'مونتاج فيديو',en:'Video Editing'},
-    desc:{ar:'فيديوهات توقف السكرول وتوصل رسالتك في ثواني.',en:'Videos that stop the scroll and land your message in seconds.'},
-    items:{ar:['ريلز ومحتوى قصير','إعلانات سينمائية','مونتاج سوشيال ميديا'],en:['Reels & short-form','Cinematic promos','Social media editing']} },
-  { icon:'📈', title:{ar:'تسويق رقمي',en:'Digital Marketing'},
-    desc:{ar:'نمو حقيقي مبني على محتوى ومتابعة أرقام، مش صدفة.',en:'Real growth built on content and tracked numbers, not luck.'},
-    items:{ar:['استراتيجية محتوى','نمو سوشيال ميديا','تحليل أداء'],en:['Content strategy','Social media growth','Performance analysis']} },
-  { icon:'✨', title:{ar:'إعلانات AI',en:'AI Creative Production'},
-    desc:{ar:'إعلانات مولّدة بالذكاء الاصطناعي بشكل براندات كبيرة.',en:'AI-generated commercials with big-brand polish.'},
-    items:{ar:['إعلانات منتجات AI','أفكار إعلانية إبداعية','سرد بصري'],en:['AI product commercials','Creative ad concepts','Visual storytelling']} },
-  { icon:'💻', title:{ar:'تطوير مواقع',en:'Website Development'},
-    desc:{ar:'مواقع سريعة وجميلة بتحوّل الزائر لعميل.',en:'Fast, beautiful websites that turn visitors into customers.'},
-    items:{ar:['بورتفوليو شخصي','مواقع بيزنس ومتاجر','صفحات هبوط'],en:['Personal portfolios','Business sites & stores','Landing pages']} }
-];
-
-const PROCESS = [
-  { title:{ar:'نكتشف',en:'Discover'}, desc:{ar:'أفهم البيزنس والجمهور والهدف.',en:'Understand the business, audience and goals.'} },
-  { title:{ar:'نخطط',en:'Strategize'}, desc:{ar:'اتجاه إبداعي وخطة تنفيذ واضحة.',en:'Creative direction and a clear production plan.'} },
-  { title:{ar:'ننفذ',en:'Create'}, desc:{ar:'إنتاج الفيديو أو الموقع أو الحملة.',en:'Produce the video, website or campaign.'} },
-  { title:{ar:'نحسّن',en:'Refine'}, desc:{ar:'مراجعة وتعديل لحد ما نوصل للأفضل.',en:'Review and improve until it is right.'} },
-  { title:{ar:'نسلّم',en:'Deliver'}, desc:{ar:'نتيجة جاهزة للنشر على طول.',en:'A polished result, ready to publish.'} }
-];
 
 let lang = localStorage.getItem('sief-lang') || 'ar';
 let activeFilter = 'all';
@@ -141,64 +71,101 @@ function renderStatic(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.title = t('pageTitle');
   $('#langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+  $('#langBtn').setAttribute('aria-label', lang === 'ar' ? 'EN — Switch language' : 'عربي — تبديل اللغة');
   const sel = $('#typeSelect');
+  const selIdx = sel.selectedIndex;
   sel.innerHTML = I18N[lang].types.map(x => `<option>${x}</option>`).join('');
+  if(selIdx > 0) sel.selectedIndex = selIdx;
   const items = I18N[lang].marquee.map(x => `<span>${x} ✦</span>`).join('');
   $('#marqueeTrack').innerHTML = items + items;
 }
 
 function renderFilters(){
   $('#filters').innerHTML = Object.entries(I18N[lang].filters).map(([k,v]) =>
-    `<button type="button" class="filter-btn${k===activeFilter?' active':''}" data-filter="${k}" role="tab" aria-selected="${k===activeFilter}">${v}</button>`).join('');
+    `<button type="button" class="filter-btn${k===activeFilter?' active':''}" data-filter="${k}" aria-pressed="${k===activeFilter}">${v}</button>`).join('');
   $$('.filter-btn').forEach(b => b.addEventListener('click', () => { activeFilter = b.dataset.filter; renderFilters(); renderWork(); }));
 }
 
 function renderWork(){
-  $('#workGrid').innerHTML = PROJECTS.map(p => `
-    <button type="button" class="project-card${activeFilter==='all'||p.cats.includes(activeFilter)?'':' hide'}" data-id="${p.id}" aria-haspopup="dialog">
-      <span class="project-thumb"><img src="${p.poster}" alt="${p.title[lang]}" loading="lazy">
+  let visible = 0;
+  $('#workGrid').innerHTML = PROJECTS.map(p => {
+    const show = activeFilter==='all' || p.cats.includes(activeFilter);
+    if(show) visible++;
+    const jpg = p.poster.replace('.webp','.jpg');
+    return `
+    <button type="button" class="project-card${show?'':' hide'}" data-id="${p.id}" aria-haspopup="dialog">
+      <span class="project-thumb"><picture><source srcset="${p.poster}" type="image/webp"><img src="${jpg}" alt="${p.title[lang]}" loading="lazy" decoding="async" width="540" height="960"></picture>
       ${p.video ? '<span class="play-badge"><span>▶</span></span>' : ''}</span>
       <span class="project-info">
-        <span class="cat">${t('filters')[p.cats[0]]}</span>
-        <h3>${p.title[lang]}</h3><p>${p.desc[lang]}</p>
+        <span class="cat">${p.cats.map(c=>t('filters')[c]).join(' • ')}</span>
+        <span class="ptitle">${p.title[lang]}</span><span class="pdesc">${p.desc[lang]}</span>
         <span class="view">${t('viewProject')}</span>
       </span>
-    </button>`).join('');
+    </button>`; }).join('');
+  $('#workEmpty').hidden = visible > 0;
   $$('.project-card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.id)));
+  bindImgErrors($('#workGrid'));
+}
+function bindImgErrors(scope){
+  $$('img', scope).forEach(img => img.addEventListener('error', () => img.classList.add('img-error'), {once:true}));
 }
 
 function renderServices(){
   $('#servicesGrid').innerHTML = SERVICES.map(s => `
-    <article class="service-card reveal in">
+    <article class="service-card reveal in" data-service="${s.title.en}">
       <div class="service-icon" aria-hidden="true">${s.icon}</div>
       <h3>${s.title[lang]}</h3><p>${s.desc[lang]}</p>
       <ul>${s.items[lang].map(i => `<li>${i}</li>`).join('')}</ul>
     </article>`).join('');
 }
 
+function bindServiceCards(){
+  $$('.service-card').forEach((card, i) => {
+    card.setAttribute('tabindex','0'); card.setAttribute('role','button');
+    card.setAttribute('aria-label', SERVICES[i].title[lang]);
+    const go = () => {
+      track('service_select', {service:SERVICES[i].title.en});
+      const sel = $('#typeSelect');
+      sel.selectedIndex = Math.min(i, sel.options.length - 1);
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    };
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+  });
+}
 function renderProcess(){
   $('#processList').innerHTML = PROCESS.map((s,i) => `
     <li class="reveal in"><span class="num">0${i+1}</span><h3>${s.title[lang]}</h3><p>${s.desc[lang]}</p></li>`).join('');
 }
 
-function renderAll(){ renderStatic(); renderFilters(); renderWork(); renderServices(); renderProcess(); }
+function renderAll(){ renderStatic(); renderFilters(); renderWork(); renderServices(); bindServiceCards(); renderProcess(); }
 
 $('#langBtn').addEventListener('click', () => {
   lang = lang === 'ar' ? 'en' : 'ar';
   localStorage.setItem('sief-lang', lang);
   renderAll();
+  if(openProjectId && !modal.hidden){
+    const p = PROJECTS.find(x => x.id === openProjectId);
+    if(p) fillModal(p, false);
+  }
 });
 
 /* Modal */
 const modal = $('#modal');
 let lastFocus = null;
-function openModal(id){
-  const p = PROJECTS.find(x => x.id === id); if(!p) return;
-  lastFocus = document.activeElement;
-  $('#modalMedia').innerHTML = p.video
-    ? `<video src="${p.video}" poster="${p.poster}" controls playsinline preload="metadata"></video>`
-    : `<img src="${p.poster}" alt="${p.title[lang]}">`;
+let openProjectId = null;
+function fillModal(p, resetMedia){
+  if(resetMedia){
+    $('#modalMedia').innerHTML = p.video
+      ? `<video src="${p.video}" poster="${p.poster}" controls playsinline preload="metadata"></video>`
+      : `<img src="${p.poster}" alt="${p.title[lang]}">`;
+    const mv = $('#modalMedia video');
+    if(mv) mv.addEventListener('error', () => { $('#modalMedia').innerHTML = `<p class="media-error" role="alert">${t('mediaError')}</p>`; }, {once:true});
+    bindImgErrors($('#modalMedia'));
+  }
   $('#modalCat').textContent = p.cats.map(c => t('filters')[c]).join(' • ');
   $('#modalTitle').textContent = p.title[lang];
   $('#modalDesc').textContent = p.desc[lang];
@@ -210,21 +177,43 @@ function openModal(id){
   ].map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('#modalActions').innerHTML =
     (p.link ? `<a class="btn btn-primary btn-small" href="${p.link}" target="_blank" rel="noopener">${t(p.linkLabel)}</a>` : '') +
+    (p.link2 ? `<a class="btn btn-ghost btn-small" href="${p.link2}" target="_blank" rel="noopener">${t(p.link2Label)}</a>` : '') +
     `<a class="btn btn-ghost btn-small" href="#contact" id="modalCta">${t('heroCta2')}</a>`;
-  $('#modalCta').addEventListener('click', closeModal);
+  $('#modalCta').addEventListener('click', () => closeModal());
+}
+function openModal(id){
+  const p = PROJECTS.find(x => x.id === id); if(!p) return;
+  track('project_view', {project_id:id});
+  lastFocus = document.activeElement;
+  openProjectId = id;
+  fillModal(p, true);
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
+  history.pushState({project:id}, '', '#project=' + id);
   $('#modalClose').focus();
 }
-function closeModal(){
+function closeModal(fromPop){
+  if(modal.hidden) return;
   const v = $('#modalMedia video'); if(v){ v.pause(); v.removeAttribute('src'); v.load(); }
   modal.hidden = true;
+  openProjectId = null;
   document.body.style.overflow = '';
   if(lastFocus) lastFocus.focus();
+  if(!fromPop && location.hash.startsWith('#project=')) history.back();
 }
+window.addEventListener('popstate', () => { if(!modal.hidden) closeModal(true); });
 $('#modalClose').addEventListener('click', closeModal);
 $('#modalBackdrop').addEventListener('click', closeModal);
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && !modal.hidden) closeModal(); });
+document.addEventListener('keydown', e => {
+  if(modal.hidden) return;
+  if(e.key === 'Escape'){ closeModal(); return; }
+  if(e.key !== 'Tab') return;
+  const f = $$('button,a[href],video[controls]', modal).filter(el => el.offsetParent !== null);
+  if(!f.length) return;
+  const first = f[0], last = f[f.length-1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+});
 
 /* Mobile menu */
 const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
@@ -245,6 +234,7 @@ const counter = $('#counter');
 const cio = new IntersectionObserver(es => es.forEach(e => {
   if(!e.isIntersecting) return; cio.disconnect();
   const target = +counter.dataset.target, t0 = performance.now(), dur = 1600;
+  counter.textContent = '0';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced){ counter.textContent = target.toLocaleString('en-US'); return; }
   (function tick(now){
@@ -273,17 +263,68 @@ function buildWhatsAppUrl({name, phone, type, desc}){
     : `Hi Sief, I am interested in working with you on a new project.\n\nName: ${name}\nWhatsApp: ${phone}\nProject type: ${type}\nDetails: ${desc}`;
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
-$('#contactForm').addEventListener('submit', e => {
+const form = $('#contactForm');
+function setFieldError(name, msg){
+  const input = form.elements[name], errEl = $('#err' + name[0].toUpperCase() + name.slice(1));
+  if(errEl){ errEl.textContent = msg || ''; errEl.hidden = !msg; }
+  if(input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  return !msg;
+}
+['name','phone','desc'].forEach(n => form.elements[n].addEventListener('input', () => setFieldError(n, '')));
+form.addEventListener('submit', e => {
   e.preventDefault();
-  const fd = new FormData(e.target);
+  const fd = new FormData(form);
   const data = { name:(fd.get('name')||'').trim(), phone:(fd.get('phone')||'').trim(),
                  type:fd.get('type'), desc:(fd.get('desc')||'').trim() };
+  let ok = true, firstBad = null;
+  const check = (name, valid, msg) => { if(!setFieldError(name, valid ? '' : msg)){ ok = false; firstBad = firstBad || form.elements[name]; } };
+  check('name', !!data.name, t('errName'));
+  check('phone', !!data.phone && /^\+?[\d\s-]{9,15}$/.test(data.phone), t('errPhone'));
+  check('desc', !!data.desc, t('errDesc'));
   const err = $('#formError');
-  if(!data.name || !data.phone || !data.desc){ err.textContent = t('errRequired'); err.hidden = false; return; }
-  if(!/^\+?[\d\s-]{9,15}$/.test(data.phone)){ err.textContent = t('errPhone'); err.hidden = false; return; }
+  if(!ok){ err.textContent = t('errRequired'); err.hidden = false; if(firstBad) firstBad.focus(); return; }
   err.hidden = true;
+  track('whatsapp_click', {project_type:data.type});
   window.open(buildWhatsAppUrl(data), '_blank', 'noopener');
 });
 
+
+/* Analytics-ready: no tracking at all unless a GA4 ID is set in data.js */
+function track(eventName, params){
+  const id = window.SIEF_CONFIG && window.SIEF_CONFIG.ga4MeasurementId;
+  if(!id) return;
+  if(!window.__ga4Loaded){
+    window.__ga4Loaded = true;
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', id);
+  }
+  if(window.gtag) window.gtag('event', eventName, params || {});
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-track]');
+  if(el) track(el.dataset.track);
+  const wa = e.target.closest('a[href*="wa.me"]');
+  if(wa && !el) track('whatsapp_click');
+});
+/* Only one video playing at a time */
+document.addEventListener('play', e => {
+  if(e.target.tagName !== 'VIDEO') return;
+  document.querySelectorAll('video').forEach(v => { if(v !== e.target && !v.paused) v.pause(); });
+}, true);
+
 $('#year').textContent = new Date().getFullYear();
+const reelVideo = $('#showreelVideo'), reelPlay = $('#showreelPlay');
+reelPlay.addEventListener('click', () => { track('showreel_play'); reelPlay.hidden = true; reelVideo.play().catch(() => { reelPlay.hidden = false; }); });
+reelVideo.addEventListener('pause', () => { if(!reelVideo.ended) reelPlay.hidden = false; });
+reelVideo.addEventListener('ended', () => { reelPlay.hidden = false; });
+reelVideo.addEventListener('error', () => { $('#showreelError').hidden = false; reelPlay.hidden = true; }, true);
+bindImgErrors(document);
 renderAll();
+if(location.hash){
+  const target = document.querySelector(location.hash);
+  if(target) requestAnimationFrame(() => target.scrollIntoView());
+}
