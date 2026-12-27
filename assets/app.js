@@ -86,7 +86,7 @@ function renderStatic(){
 function renderFilters(){
   $('#filters').innerHTML = Object.entries(I18N[lang].filters).map(([k,v]) =>
     `<button type="button" class="filter-btn${k===activeFilter?' active':''}" data-filter="${k}" aria-pressed="${k===activeFilter}">${v}</button>`).join('');
-  $$('.filter-btn').forEach(b => b.addEventListener('click', () => { activeFilter = b.dataset.filter; renderFilters(); renderWork(); }));
+  bindFilters();
 }
 
 function renderWork(){
@@ -106,8 +106,7 @@ function renderWork(){
       </span>
     </button>`; }).join('');
   $('#workEmpty').hidden = visible > 0;
-  $$('.project-card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.id)));
-  bindImgErrors($('#workGrid'));
+  bindCards();
 }
 function bindImgErrors(scope){
   $$('img', scope).forEach(img => img.addEventListener('error', () => img.classList.add('img-error'), {once:true}));
@@ -141,6 +140,8 @@ function renderProcess(){
     <li class="reveal in"><span class="num">0${i+1}</span><h3>${s.title[lang]}</h3><p>${s.desc[lang]}</p></li>`).join('');
 }
 
+function bindFilters(){ $$('.filter-btn').forEach(b => b.addEventListener('click', () => { activeFilter = b.dataset.filter; renderFilters(); renderWork(); })); }
+function bindCards(){ $$('.project-card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.id))); bindImgErrors($('#workGrid')); }
 function renderAll(){ renderStatic(); renderFilters(); renderWork(); renderServices(); bindServiceCards(); renderProcess(); }
 
 $('#langBtn').addEventListener('click', () => {
@@ -318,13 +319,17 @@ document.addEventListener('play', e => {
 
 $('#year').textContent = new Date().getFullYear();
 const reelVideo = $('#showreelVideo'), reelPlay = $('#showreelPlay');
-reelPlay.addEventListener('click', () => { track('showreel_play'); reelPlay.hidden = true; reelVideo.play().catch(() => { reelPlay.hidden = false; }); });
+new IntersectionObserver((es,obs)=>{ if(es[0].isIntersecting){ reelVideo.poster = reelVideo.dataset.poster; obs.disconnect(); } },{rootMargin:'400px'}).observe(reelVideo);
+reelPlay.addEventListener('click', () => { track('showreel_play'); if(!reelVideo.src){ reelVideo.src = matchMedia('(max-width:760px)').matches ? reelVideo.dataset.srcMobile : reelVideo.dataset.srcDesktop; } reelPlay.hidden = true; reelVideo.play().catch(() => { reelPlay.hidden = false; }); });
 reelVideo.addEventListener('pause', () => { if(!reelVideo.ended) reelPlay.hidden = false; });
 reelVideo.addEventListener('ended', () => { reelPlay.hidden = false; });
 reelVideo.addEventListener('error', () => { $('#showreelError').hidden = false; reelPlay.hidden = true; }, true);
 bindImgErrors(document);
-renderAll();
+if(lang === 'ar'){ bindFilters(); bindCards(); bindServiceCards(); }
+else renderAll();
 if(location.hash){
   const target = document.querySelector(location.hash);
   if(target) requestAnimationFrame(() => target.scrollIntoView());
 }
+
+addEventListener('load',()=>setTimeout(()=>document.body.classList.add('ready'),900));
