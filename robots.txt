@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://siefsaaad15-cmyk.github.io/sief-portfolio/sitemap.xml
